@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+import React, { useState } from "react";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { Link, Route, Switch, useLocation } from "react-router-dom";
 import HomePage from "./screens/homePage";
@@ -13,17 +13,40 @@ import HelpPage from "./screens/helpPage";
 import "../css/app.css";
 import "../css/navbar.css"
 import '../css/footer.css'
-import Test from "./screens/Test";
+import { CartItem } from "../lib/types/search";
 
 function App() {
   const location = useLocation();
+  const cartJson: string | null = localStorage.getItem("cartData");
+  const currentCart = cartJson ? JSON.parse(cartJson) : [];
+  const [carItems, setCartItems] = useState<CartItem[]>(currentCart);
+
+  /** HANDLERS **/
+
+  const onAdd = (input: CartItem) =>{
+    const exist : any = carItems.find((item: CartItem) => item._id === input._id);
+    if(exist) {
+      const cartUpdate = carItems.map((item: CartItem) => 
+      item._id === input._id
+       ? {...exist, quantity: exist.quantity + 1 }
+       : item
+      );
+      setCartItems(cartUpdate);
+      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
+
+    }else{
+      const cartUpdate = [...carItems, {...input}];
+      setCartItems(cartUpdate);
+      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
+    }
+  }
   
   return (
     <>
-    {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
+    {location.pathname === "/" ? <HomeNavbar cartItems={carItems}/> : <OtherNavbar cartItems={carItems}/>}
         <Switch>
           <Route path="/products">
-            <ProductsPage />
+            <ProductsPage  onAdd={onAdd}/>
           </Route>
           <Route path="/orders">
             <OrdersPage />
