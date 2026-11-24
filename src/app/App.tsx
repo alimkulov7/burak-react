@@ -15,11 +15,20 @@ import "../css/navbar.css"
 import '../css/footer.css'
 import { CartItem } from "../lib/types/search";
 import useBasket from "./hooks/useBasket";
+import AuthenticationModal from "./components/auth";
 
 function App() {
   const location = useLocation();
 
 const {carItems, onAdd, onDelete, onDeleteAll,onRemove} = useBasket();
+const [signupOpen, setSignupOpen] = useState<boolean>(false);
+const [loginOpen, setLoginOpen] = useState<boolean>(true);
+
+/** HANDLERS **/
+
+const handleSignupClose = () => setSignupOpen(false);
+const handleLoginClose = () => setLoginOpen(false);
+
 
   return (
     <>
@@ -54,6 +63,13 @@ const {carItems, onAdd, onDelete, onDeleteAll,onRemove} = useBasket();
           </Route>
         </Switch>
         <Footer />
+        
+        <AuthenticationModal 
+        signupOpen ={signupOpen}
+        loginOpen = {loginOpen}
+        handleLoginClose={handleLoginClose}
+        handleSignupClose={handleSignupClose}
+        />
       </>
   );
 }
