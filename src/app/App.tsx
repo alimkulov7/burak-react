@@ -22,7 +22,7 @@ function App() {
 
 const {carItems, onAdd, onDelete, onDeleteAll,onRemove} = useBasket();
 const [signupOpen, setSignupOpen] = useState<boolean>(false);
-const [loginOpen, setLoginOpen] = useState<boolean>(true);
+const [loginOpen, setLoginOpen] = useState<boolean>(false);
 
 /** HANDLERS **/
 
@@ -38,6 +38,8 @@ const handleLoginClose = () => setLoginOpen(false);
       onRemove= {onRemove}
       onDelete={onDelete}
       onDeleteAll={onDeleteAll}
+      setSignupOpen ={setSignupOpen}
+      setLoginOpen = {setLoginOpen}
        /> : <OtherNavbar
         cartItems={carItems}
         onAdd={onAdd}
